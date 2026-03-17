@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Just Time · майнкрафт сервер 1.16.5</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Space Grotesk', sans-serif;
+            transition: background-color 0.4s cubic-bezier(0.2, 0.9, 0.3, 1), color 0.3s ease;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            min-height: 100vh;
+        }
+
+        /* --- Базовые темы (светлая/темная) --- */
+        body.theme-light {
+            --bg-body: #f0f3fa;
+            --bg-surface: rgba(255, 255, 255, 0.7);
+            --bg-card: rgba(255, 255, 255, 0.5);
+            --text-primary: #1a1a2e;
+            --text-secondary: #2d2d44;
+            --border-subtle: rgba(0, 0, 0, 0.05);
+            --shadow-color: rgba(0, 0, 0, 0.03);
+            --accent-soft: #a388ee;
+        }
+
+        body.theme-dark {
+            --bg-body: #0a0a14;
+            --bg-surface: rgba(18, 18, 30, 0.7);
+            --bg-card: rgba(22, 22, 36, 0.6);
+            --text-primary: #f0eaff;
+            --text-secondary: #cdc6e6;
+            --border-subtle: rgba(255, 255, 255, 0.05);
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --accent-soft: #b49aff;
+        }
+
+        /* Цветовые акценты */
+        body.accent-purple-black {
+            --accent-primary: #9f7aff;
+            --accent-gradient: linear-gradient(145deg, #7b2eda, #b35eff);
+            --glow-color: rgba(155, 90, 246, 0.4);
+        }
+        body.accent-purple-white {
+            --accent-primary: #8c5be8;
+            --accent-gradient: linear-gradient(145deg, #a07bf5, #d2b2ff);
+            --glow-color: rgba(140, 91, 232, 0.3);
+        }
+        body.accent-deepblue {
+            --accent-primary: #4d7cff;
+            --accent-gradient: linear-gradient(145deg, #3f51b5, #7aa5ff);
+            --glow-color: rgba(77, 124, 255, 0.3);
+        }
+        body.accent-amber {
+            --accent-primary: #f5a623;
+            --accent-gradient: linear-gradient(145deg, #e07c1f, #ffc164);
+            --glow-color: rgba(245, 166, 35, 0.3);
+        }
+        body.accent-emerald {
+            --accent-primary: #2bd67b;
+            --accent-gradient: linear-gradient(145deg, #1fa55a, #7ae2a8);
+            --glow-color: rgba(43, 214, 123, 0.3);
+        }
+        body.accent-rose {
+            --accent-primary: #f65b9a;
+            --accent-gradient: linear-gradient(145deg, #d43f7a, #ff94c2);
+            --glow-color: rgba(246, 91, 154, 0.3);
+        }
+        body.accent-sunset {
+            --accent-primary: #ff7e5f;
+            --accent-gradient: linear-gradient(145deg, #feb47b, #ff7e5f);
+            --glow-color: rgba(254, 180, 123, 0.4);
+        }
+        body.accent-mint {
+            --accent-primary: #5cd6c0;
+            --accent-gradient: linear-gradient(145deg, #3ac9b0, #8ef0da);
+            --glow-color: rgba(60, 201, 176, 0.3);
+        }
+
+        body {
+            --accent-primary: #a17aff;
+            --accent-gradient: linear-gradient(145deg, #8a4fe0, #c397ff);
+            --glow-color: rgba(140, 91, 232, 0.3);
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        /* Стеклянные эффекты */
+        .glass-panel {
+            background: var(--bg-surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 2rem;
+            box-shadow: 0 20px 40px var(--shadow-color), 0 0 0 1px rgba(162, 128, 255, 0.15) inset;
+            transition: transform 0.3s ease, box-shadow 0.3s;
+        }
+
+        .glass-panel:hover {
+            box-shadow: 0 30px 60px var(--shadow-color), 0 0 0 2px var(--accent-primary) inset;
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            background: var(--accent-gradient);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 0.8rem 2rem;
+            border-radius: 3rem;
+            cursor: pointer;
+            box-shadow: 0 8px 20px var(--glow-color);
+            transition: all 0.25s;
+            border: 1px solid rgba(255,255,255,0.2);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-accent:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 15px 30px var(--glow-color);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent-primary);
+            color: var(--accent-primary);
+            box-shadow: none;
+        }
+        
+        .btn-outline:hover {
+            background: var(--accent-primary);
+            color: white;
+        }
+
+        /* Панель управления темами */
+        .theme-panel {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            padding: 1.2rem 1.5rem;
+            border-radius: 3rem;
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            max-width: 520px;
+            z-index: 999;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            transition: background 0.3s;
+            justify-content: center;
+        }
+
+        .theme-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 2rem;
+            padding: 0.5rem 1.3rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .theme-btn:hover {
+            background: var(--accent-primary);
+            color: white;
+            border-color: transparent;
+            transform: scale(0.95);
+        }
+
+        .color-dots {
+            display: flex;
+            gap: 0.6rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .color-dot {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: 0.25s;
+            box-shadow: 0 0 15px var(--glow-color);
+            background-size: cover;
+        }
+        .color-dot:hover {
+            transform: scale(1.2) rotate(8deg);
+            border-color: white;
+            box-shadow: 0 0 25px var(--accent-primary);
+        }
+
+        /* Hero секция */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle at 30% 40%, var(--glow-color) 0%, transparent 40%);
+            opacity: 0.5;
+            z-index: -1;
+            animation: pulseGlow 8s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { opacity: 0.3; transform: scale(1) rotate(0deg); }
+            100% { opacity: 0.9; transform: scale(1.3) rotate(3deg); }
+        }
+
+        .hero-title {
+            font-size: clamp(3.5rem, 15vw, 7.5rem);
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            filter: drop-shadow(0 0 20px var(--glow-color));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%,100%{ transform: translateY(0) scale(1); }
+            50%{ transform: translateY(-15px) scale(1.02); }
+        }
+
+        .server-badge {
+            display: inline-block;
+            background: var(--bg-card);
+            padding: 0.8rem 2.2rem;
+            border-radius: 3rem;
+            font-size: 1.3rem;
+            border: 1px solid var(--accent-primary);
+            margin-top: 2rem;
+            box-shadow: 0 0 40px var(--glow-color);
+            backdrop-filter: blur(8px);
+            font-weight: 500;
+        }
+
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(8px);
+            padding: 2.5rem 1.8rem;
+            border-radius: 2.8rem;
+            border: 1px solid var(--border-subtle);
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+            animation: cardAppear 0.6s ease backwards;
+            text-align: center;
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.1s; }
+        .feature-card:nth-child(2) { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) { animation-delay: 0.3s; }
+        .feature-card:nth-child(4) { animation-delay: 0.4s; }
+        .feature-card:nth-child(5) { animation-delay: 0.5s; }
+        .feature-card:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes cardAppear {
+            0% { opacity: 0; transform: translateY(40px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-15px) scale(1.03);
+            background: var(--bg-surface);
+            box-shadow: 0 30px 50px var(--shadow-color);
+        }
+
+        .ip-block {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            background: var(--bg-surface);
+            padding: 1.2rem 2.5rem;
+            border-radius: 5rem;
+            width: fit-content;
+            margin: 3rem auto 0;
+            border: 2px solid var(--accent-primary);
+            flex-wrap: wrap;
+        }
+
+        .ip-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .version-badge {
+            background: var(--accent-primary);
+            color: white;
+            padding: 0.3rem 1.2rem;
+            border-radius: 3rem;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .telegram-btn {
+            background: #0088cc;
+            background: linear-gradient(145deg, #0088cc, #00a0e9);
+            box-shadow: 0 8px 20px rgba(0, 136, 204, 0.4);
+        }
+
+        .telegram-btn:hover {
+            background: #00a0e9;
+            background: linear-gradient(145deg, #00a0e9, #0088cc);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        .floating-shape {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            filter: blur(100px);
+            opacity: 0.1;
+            top: -200px;
+            left: -200px;
+            z-index: -2;
+            animation: drift 25s infinite alternate;
+        }
+
+        .floating-shape2 {
+            bottom: -200px;
+            right: -200px;
+            top: auto;
+            left: auto;
+            width: 600px;
+            height: 600px;
+            animation: drift 30s infinite alternate-reverse;
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(100px, 80px) scale(1.3); }
+        }
+
+        .online-counter {
+            position: fixed;
+            left: 2rem;
+            bottom: 2rem;
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            padding: 0.6rem 1.5rem;
+            border-radius: 3rem;
+            border: 1px solid var(--accent-primary);
+            font-weight: 600;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Адаптация для мобильных */
+        @media (max-width: 600px) {
+            .ip-text {
+                font-size: 1.2rem;
+            }
+            .theme-panel {
+                max-width: 90%;
+                bottom: 1rem;
+                right: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="theme-dark accent-purple-black">
+    <div class="floating-shape"></div>
+    <div class="floating-shape floating-shape2"></div>
+
+    <!-- Фиксированная панель управления -->
+    <div class="theme-panel">
+        <button class="theme-btn" id="themeLight">Светлая</button>
+        <button class="theme-btn" id="themeDark">Темная</button>
+        <div class="color-dots">
+            <div class="color-dot" style="background: linear-gradient(145deg, #2b1a40, #9f7aff);" data-accent="accent-purple-black" title="черно-фиолетовая"></div>
+            <div class="color-dot" style="background: linear-gradient(145deg, #dcd0ff, #8c5be8);" data-accent="accent-purple-white" title="бело-фиолетовая"></div>
+            <div class="color-dot" style="background: linear-gradient(145deg, #102a4c, #4d7cff);" data-accent="accent-deepblue" title="сине-черный"></div>
+            <div class="color-dot" style="background: linear-gradient(145deg, #3d2b0f, #f5a623);" data-accent="accent-amber" title="янтарный"></div>
+            <div class="color-dot" style="background: linear-gradient(145deg, #0b3522, #2bd67b);" data-accent="accent-emerald" title="изумрудный"></div>
+            <div class="color-dot" style="background: linear-gradient(145deg, #4f2538, #f65b9a);" data-accent="accent-rose" title="розовый"></div>
+            <div class="color-dot" style="background: linear-gradient(145deg, #4f2d1a, #ff7e5f);" data-accent="accent-sunset" title="закат"></div>
+            <div class="color-dot" style="background: linear-gradient(145deg, #1a4038, #5cd6c0);" data-accent="accent-mint" title="мятный"></div>
+        </div>
+    </div>
+
+    <!-- Счетчик онлайн (демо) -->
+    <div class="online-counter glass-panel">
+        🔥 online: 24/7 · 1.16.5
+    </div>
+
+    <!-- Hero секция -->
+    <section class="hero">
+        <h1 class="hero-title">Just Time</h1>
+        <p style="font-size: 1.8rem; max-width: 700px; color: var(--text-secondary); backdrop-filter: blur(4px); padding: 0 1rem; font-weight: 300;">
+            версия 1.16.5
+        </p>
+        <div class="server-badge glass-panel">
+            <span class="version-badge" style="margin-right: 1rem;">⚡ Aternos</span> экономика · мини-игры · ванила+
+        </div>
+        
+        <!-- Главный IP блок -->
+        <div class="ip-block glass-panel">
+            <span class="ip-text" id="serverIp">JUSTTIME.aternos.me:59525</span>
+            <button class="btn-accent" id="copyIpBtn" style="padding: 0.6rem 2rem;">копировать IP</button>
+        </div>
+        
+        <!-- Социальные кнопки -->
+        <div class="social-links">
+            <a href="https://t.me/JustTimeServer" target="_blank" class="btn-accent telegram-btn" style="display: flex; align-items: center; gap: 0.5rem;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="white" style="margin-right: 0.3rem;">
+                    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161l-1.97 9.28c-.145.658-.537.818-1.084.51l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.022c.242-.213-.054-.334-.373-.121l-6.871 4.326-2.962-.924c-.643-.2-.658-.643.136-.953l11.57-4.456c.537-.194 1.006.128.832.941z"/>
+                </svg>
+                Telegram канал
+            </a>
+            <button class="btn-accent btn-outline" id="copyIpBtn2">📋 копировать IP</button>
+        </div>
+        <p style="margin-top: 1.5rem; font-size: 1.1rem; opacity: 0.8;">✧ заходи, у нас затишно ✧</p>
+    </section>
+
+    <!-- Инфо о сервере -->
+    <section class="section">
+        <h2 style="font-size: 3.5rem; margin-bottom: 1.5rem; text-align: center; background: var(--accent-gradient); -webkit-background-clip: text; background-clip: text; color: transparent;">ʚ почему Just Time ɞ</h2>
+        <div class="card-grid">
+            <div class="feature-card">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">⏳</div>
+                <h3 style="font-size: 1.8rem;">24/7 Aternos</h3>
+                <p style="color: var(--text-secondary);">Сервер работает почти всегда, а если спит — разбуди!</p>
+            </div>
+            <div class="feature-card">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">🎲</div>
+                <h3 style="font-size: 1.8rem;">версия 1.16.5</h3>
+                <p style="color: var(--text-secondary);">Незер-апдейт, много блоков и механик. Играем на классике.</p>
+            </div>
+            <div class="feature-card">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">⚔️</div>
+                <h3 style="font-size: 1.8rem;">PVP арены</h3>
+                <p style="color: var(--text-secondary);">Дуэли, клановые битвы и турниры каждые выходные.</p>
+            </div>
+            <div class="feature-card">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">🌾</div>
+                <h3 style="font-size: 1.8rem;">фермы и экономика</h3>
+                <p style="color: var(--text-secondary);">Магазины, аукционы, свой бизнес — всё как ты любишь.</p>
+            </div>
+            <div class="feature-card">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">🏰</div>
+                <h3 style="font-size: 1.8rem;">ивенты и события</h3>
+                <p style="color: var(--text-secondary);">Каждую неделю ивенты с призами.</p>
+            </div>
+            <div class="feature-card">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">💬</div>
+                <h3 style="font-size: 1.8rem;">дружный чат</h3>
+                <p style="color: var(--text-secondary);">Без токсичности, только вайб.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Специальный блок с IP и Telegram -->
+    <section class="section" style="text-align: center; background: var(--bg-surface); border-radius: 5rem; margin: 2rem; padding: 3rem;">
+        <h2 style="font-size: 2.8rem; margin-bottom: 2rem;">подключайся прямо сейчас</h2>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
+            <div style="font-size: 2.2rem; font-weight: 700; background: var(--accent-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; word-break: break-all;">
+                JUSTTIME.aternos.me:59525
+            </div>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                <span class="version-badge" style="font-size: 1.5rem; padding: 0.8rem 2rem;">версия 1.16.5</span>
+            </div>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 1rem;">
+                <a href="https://t.me/JustTimeServer" target="_blank" class="btn-accent telegram-btn" style="padding: 1rem 2.5rem; font-size: 1.2rem; display: flex; align-items: center; gap: 0.8rem;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161l-1.97 9.28c-.145.658-.537.818-1.084.51l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.022c.242-.213-.054-.334-.373-.121l-6.871 4.326-2.962-.924c-.643-.2-.658-.643.136-.953l11.57-4.456c.537-.194 1.006.128.832.941z"/>
+                    </svg>
+                    Telegram канал
+                </a>
+                <button class="btn-accent" id="copyIpBtn3" style="padding: 1rem 2.5rem; font-size: 1.2rem;">📋 копировать IP</button>
+            </div>
+            <p style="margin-top: 2rem; font-style: italic; color: var(--text-secondary);">«Just Time — не спеши, просто играй»</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>Just Time 2025 · Aternos server · Minecraft 1.16.5</p>
+        <p style="margin-top: 1rem;">✨ выбери тему по душе и ныряй в игру ✨</p>
+        <p style="margin-top: 0.5rem;">📱 Telegram: <a href="https://t.me/JustTimeServer" target="_blank" style="color: var(--accent-primary); text-decoration: none;">@JustTimeServer</a></p>
+    </footer>
+
+    <script>
+        (function() {
+            const body = document.body;
+
+            // переключение светлой/темной темы
+            document.getElementById('themeLight').addEventListener('click', () => {
+                body.classList.remove('theme-dark');
+                body.classList.add('theme-light');
+            });
+            document.getElementById('themeDark').addEventListener('click', () => {
+                body.classList.remove('theme-light');
+                body.classList.add('theme-dark');
+            });
+
+            // цветовые акценты
+            const dots = document.querySelectorAll('.color-dot');
+            const accentClasses = [
+                'accent-purple-black', 'accent-purple-white', 'accent-deepblue', 
+                'accent-amber', 'accent-emerald', 'accent-rose', 
+                'accent-sunset', 'accent-mint'
+            ];
+
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    const accent = dot.dataset.accent;
+                    if (!accent) return;
+                    body.classList.remove(...accentClasses);
+                    body.classList.add(accent);
+                });
+            });
+
+            // функция копирования IP
+            function copyIp() {
+                const ip = 'JUSTTIME.aternos.me:59525';
+                navigator.clipboard.writeText(ip).then(() => {
+                    // находим все кнопки копирования и меняем их состояние
+                    const btns = [
+                        document.getElementById('copyIpBtn'), 
+                        document.getElementById('copyIpBtn2'),
+                        document.getElementById('copyIpBtn3')
+                    ].filter(btn => btn !== null);
+                    
+                    btns.forEach(btn => {
+                        const originalText = btn.textContent;
+                        btn.textContent = '✓ скопировано!';
+                        btn.style.background = '#2bd67b';
+                        btn.style.transform = 'scale(1)';
+                        setTimeout(() => {
+                            btn.textContent = originalText;
+                            btn.style.background = ''; // вернуть градиент
+                        }, 2000);
+                    });
+                }).catch(() => {
+                    alert('IP: JUSTTIME.aternos.me:59525 (скопируй вручную)');
+                });
+            }
+
+            document.getElementById('copyIpBtn').addEventListener('click', copyIp);
+            if (document.getElementById('copyIpBtn2')) {
+                document.getElementById('copyIpBtn2').addEventListener('click', copyIp);
+            }
+            if (document.getElementById('copyIpBtn3')) {
+                document.getElementById('copyIpBtn3').addEventListener('click', copyIp);
+            }
+
+            // небольшая анимация счетчика (просто для красоты)
+            const counter = document.querySelector('.online-counter');
+            if (counter) {
+                setInterval(() => {
+                    const random = Math.floor(Math.random() * 10) + 5; // 5-15 игроков
+                    counter.innerHTML = `🔥 online: ${random} · 1.16.5`;
+                }, 15000);
+            }
+        })();
+    </script>
+</body>
+</html>
